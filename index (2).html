@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYTHICAL CRAFT - Loja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0708;
+      --card: #1a1113;
+      --line: #3a2a2a;
+      --red: #e0313c;
+      --red-dark: #8a121c;
+      --gold: #d4a95f;
+      --text: #f3ece8;
+      --muted: #b7a9a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Roboto', Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .serif { font-family: 'Noto Serif', Georgia, serif; }
+
+    /* Cabeçalho */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+      background: #0a0708;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 3px;
+      font-size: 22px;
+    }
+    .logo span { color: var(--red); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 16px;
+    }
+    nav a:hover { color: var(--text); }
+
+    /* Topo */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 40px;
+      background: radial-gradient(ellipse at top, #3a0d12 0%, transparent 60%);
+    }
+    .kicker {
+      color: var(--red);
+      letter-spacing: 6px;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 42px;
+      margin: 14px 0;
+    }
+    .sub { color: var(--muted); font-size: 18px; }
+
+    section {
+      padding: 30px 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .section-title h2 {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 32px;
+      margin: 10px 0;
+    }
+    .section-title p { color: var(--muted); }
+
+    /* Cards dos kits */
+    .kit {
+      background: linear-gradient(180deg, #2a1719, #1a1113);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--red);
+      padding: 30px 20px;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .icon {
+      width: 120px;
+      height: 120px;
+      border: 1px solid #6b5230;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      color: var(--gold);
+      background: radial-gradient(circle, #4a1419, transparent 70%);
+    }
+    .kit h3 {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+    .kit .desc {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 20px;
+    }
+    .kit-img {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      margin: 0 auto 20px;
+      border: 1px solid #6b5230;
+    }
+    .price {
+      font-family: 'Noto Serif', Georgia, serif;
+      color: var(--gold);
+      font-size: 28px;
+      margin: 20px 0;
+    }
+
+    /* Botões */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(90deg, var(--red-dark), #5e0c14);
+      border: 1px solid var(--red);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 16px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    /* Janela de detalhes do kit */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .overlay.aberto { display: flex; }
+    .modal {
+      background: linear-gradient(180deg, #2a1719, #1a1113);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--red);
+      width: 100%;
+      max-width: 420px;
+      padding: 30px 24px;
+      text-align: center;
+      position: relative;
+    }
+    .fechar {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 28px;
+      cursor: pointer;
+    }
+    .modal h3 {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .modal .desc {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .pix-box {
+      border: 1px solid #5a1a1e;
+      background: #1c0b0d;
+      padding: 14px;
+      margin: 18px 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .pix-box strong { color: var(--text); }
+
+    /* Passos */
+    .step {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .step small {
+      color: var(--red);
+      letter-spacing: 4px;
+    }
+    .step h3 {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 24px;
+      margin: 8px 0;
+    }
+    .step p { color: var(--muted); }
+
+    .aviso {
+      border: 1px solid #5a1a1e;
+      background: #1c0b0d;
+      padding: 20px;
+      color: var(--muted);
+      margin: 30px 0;
+    }
+    .aviso strong { color: var(--text); }
+
+    footer {
+      text-align: center;
+      color: #6e6260;
+      padding: 30px 20px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 34px; }
+      .section-title h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">MYTHICAL <span>CRAFT</span></div>
+    <nav>
+      <a href="#kits">Kits</a>
+      <a href="#comprar">Como comprar</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">Arsenal do reino</div>
+    <h1 class="serif">Escolha seu kit</h1>
+    <p class="sub">Os kits e valores serão definidos pelo dono do servidor.</p>
+  </div>
+
+  <!-- CONFIGURAÇÃO
+       PIX_CHAVE: deixe vazio ("") enquanto o Pix não estiver definido.
+       Quando tiver a chave, troque para algo como: const PIX_CHAVE = "minha-chave-aqui";
+
+       KITS: para mudar o preço, troque "Preço a definir" por algo como "R$ 5,00".
+       Para mudar a descrição, troque o texto entre aspas em "descricao".
+       Para adicionar um kit, copie uma linha { ... } e cole antes do ] final. -->
+  <script>
+    const PIX_CHAVE = "";
+
+    const KITS = [
+      { nome: "Kit Dima",      icone: "⛏", descricao: "Conteúdo do kit a definir.", preco: "Preço a definir" },
+      { nome: "Kit Netherite", icone: "◆", descricao: "Conteúdo do kit a definir.", preco: "Preço a definir" },
+      { nome: "Kit Mace",      icone: "⚒", imagem: "kit-mace.png", descricao: "Conteúdo do kit a definir.", preco: "Preço a definir" },
+      { nome: "Kit Elytra",    icone: "✦", descricao: "Conteúdo do kit a definir.", preco: "Preço a definir" },
+      { nome: "Kit Totem",     icone: "✶", descricao: "Conteúdo do kit a definir.", preco: "Preço a definir" }
+    ];
+  </script>
+
+  <section id="kits"></section>
+
+  <!-- Janela que abre ao clicar em "Ver kit" -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <button class="fechar" id="fechar" aria-label="Fechar">×</button>
+      <div id="m-icone"></div>
+      <h3 class="serif" id="m-nome"></h3>
+      <p class="desc" id="m-descricao"></p>
+      <div class="price serif" id="m-preco"></div>
+
+      <div class="pix-box" id="m-pix"></div>
+
+      <button class="btn" id="m-comprar" disabled>COMPRAR</button>
+    </div>
+  </div>
+
+  <section id="comprar">
+    <div class="section-title">
+      <div class="kicker">Como comprar</div>
+      <h2 class="serif">Simples e seguro</h2>
+      <p>Um processo simples e seguro para receber seu benefício.</p>
+    </div>
+
+    <div class="step">
+      <small>PASSO 01</small>
+      <h3 class="serif">Escolha seu kit</h3>
+      <p>Confira os benefícios e escolha o pacote desejado.</p>
+    </div>
+
+    <div class="step">
+      <small>PASSO 02</small>
+      <h3 class="serif">Faça o pagamento</h3>
+      <p>O pagamento via Pix será informado aqui quando estiver disponível.</p>
+    </div>
+
+    <div class="step">
+      <small>PASSO 03</small>
+      <h3 class="serif">Receba no servidor</h3>
+      <p>Siga as instruções de entrega publicadas pela equipe do MYTHICAL CRAFT.</p>
+    </div>
+
+    <div class="aviso">
+      <strong>Aviso:</strong> o pagamento por Pix ainda não está disponível. Os botões de compra serão ativados quando a chave Pix e os preços forem definidos.
+    </div>
+  </section>
+
+  <footer>
+    © MYTHICAL CRAFT - Todos os direitos reservados
+  </footer>
+
+  <script>
+    const area = document.getElementById("kits");
+    const overlay = document.getElementById("overlay");
+
+    // Mostra a imagem do kit se existir; senão, mostra o ícone
+    function montarIcone(kit) {
+      if (kit.imagem) {
+        return '<img class="kit-img" src="' + kit.imagem + '" alt="' + kit.nome + '">';
+      }
+      return '<div class="icon">' + kit.icone + '</div>';
+    }
+
+    // Monta os cards dos kits
+    KITS.forEach(function (kit) {
+      const card = document.createElement("div");
+      card.className = "kit";
+      card.innerHTML =
+        montarIcone(kit) +
+        '<h3 class="serif">' + kit.nome + '</h3>' +
+        '<p class="desc">' + kit.descricao + '</p>' +
+        '<div class="price serif">' + kit.preco + '</div>' +
+        '<button class="btn">VER KIT</button>';
+      card.querySelector(".btn").addEventListener("click", function () {
+        abrirKit(kit);
+      });
+      area.appendChild(card);
+    });
+
+    // Abre a janela com os dados do kit
+    function abrirKit(kit) {
+      document.getElementById("m-icone").innerHTML = montarIcone(kit);
+      document.getElementById("m-nome").textContent = kit.nome;
+      document.getElementById("m-descricao").textContent = kit.descricao;
+      document.getElementById("m-preco").textContent = kit.preco;
+
+      const pixBox = document.getElementById("m-pix");
+      const botao = document.getElementById("m-comprar");
+
+      if (PIX_CHAVE) {
+        pixBox.innerHTML = "<strong>Pix:</strong> " + PIX_CHAVE;
+        botao.disabled = false;
+      } else {
+        pixBox.innerHTML = "<strong>Pix:</strong> não definido ainda.<br>O pagamento será liberado quando a chave for configurada.";
+        botao.disabled = true;
+      }
+
+      overlay.classList.add("aberto");
+    }
+
+    function fecharKit() {
+      overlay.classList.remove("aberto");
+    }
+
+    document.getElementById("fechar").addEventListener("click", fecharKit);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) fecharKit();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") fecharKit();
+    });
+  </script>
+
+</body>
+</html>
